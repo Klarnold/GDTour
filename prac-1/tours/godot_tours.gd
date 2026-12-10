@@ -43,13 +43,13 @@ func _define() -> void:
 		#6,
 		#"res://tours/prac1/tours/tour_p1_modules.gd",
 	#)
-	#register_tour(
-		#"p1_controllers",
-		#"p1.4",
-		#tr("Контроллеры персонажа"),
-		#6,
-		#"res://tours/prac1/tours/tour_p1_controllers.gd",
-	#)
+	register_tour(
+		"p1_controllers",
+		"p1.4",
+		tr("Контроллеры персонажа"),
+		6,
+		"res://tours/prac1/tours/tour_p1_controllers.gd",
+	)
 	#register_tour(
 		#"p1_activation_zones",
 		#"p1.5",
