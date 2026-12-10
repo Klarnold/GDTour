@@ -29,13 +29,13 @@ func _define() -> void:
 		#7,
 		#"res://tours/prac1/tours/tour_p1_character.gd",
 	#)
-	#register_tour(
-		#"p1_pickups",
-		#"p1.2",
-		#tr("Подбираемые объекты: RigidBody2D"),
-		#4,
-		#"res://tours/prac1/tours/tour_p1_pickups.gd",
-	#)
+	register_tour(
+		"p1_pickups",
+		"p1.2",
+		tr("Подбираемые объекты: RigidBody2D"),
+		4,
+		"res://tours/prac1/tours/tour_p1_pickups.gd",
+	)
 	#register_tour(
 		#"p1_modules",
 		#"p1.3",

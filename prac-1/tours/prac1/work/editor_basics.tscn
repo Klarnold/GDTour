@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dtiq705c8n003"]
 
-[ext_resource type="Texture2D" uid="uid://b3wnsus17aydr" path="res://level/vfx/circle_white_32x32.png" id="1_ulkc6"]
-[ext_resource type="Texture2D" uid="uid://dmeyt05k2vbpk" path="res://icon.svg" id="2_e0alr"]
+[ext_resource type="Texture2D" uid="uid://c8y4t0waqo3x8" path="res://icon.svg" id="2_e0alr"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_jr7j1"]
 radius = 10.0
@@ -20,7 +19,7 @@ position = Vector2(0.325, 0)
 
 [node name="MeshInstance_sub" type="MeshInstance2D" parent="RigidBody2D" unique_id=1166747200]
 mesh = SubResource("SphereMesh_jr7j1")
-texture = ExtResource("1_ulkc6")
+texture = ExtResource("2_e0alr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=378674747]
 shape = SubResource("CircleShape2D_p3ta0")

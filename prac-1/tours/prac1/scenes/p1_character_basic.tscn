@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hn8hfn616xr5"]
 
-[ext_resource type="Script" uid="uid://dtud2rvjfam5t" path="res://experiments/studies/prac1/src/p1_character_basic.gd" id="1_m6iqi"]
-[ext_resource type="Texture2D" uid="uid://dmeyt05k2vbpk" path="res://icon.svg" id="2_u2b4u"]
+[ext_resource type="Script" uid="uid://dtud2rvjfam5t" path="res://tours/prac1/src/p1_character_basic.gd" id="1_m6iqi"]
+[ext_resource type="Texture2D" uid="uid://c8y4t0waqo3x8" path="res://icon.svg" id="2_u2b4u"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_m6iqi"]
 radius = 10.0
