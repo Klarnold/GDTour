@@ -64,10 +64,10 @@ func _define() -> void:
 		#5,
 		#"res://tours/prac1/tours/tour_p1_global_ui_controller.gd",
 	#)
-	#register_tour(
-		#"p1_global_node",
-		#"p1.7",
-		#tr("Глобальная нода GShell"),
-		#7,
-		#"res://tours/prac1/tours/tour_p1_global_node.gd",
-	#)
+	register_tour(
+		"p1_global_node",
+		"p1.7",
+		tr("Глобальная нода GShell"),
+		7,
+		"res://tours/prac1/tours/tour_p1_global_node.gd",
+	)
