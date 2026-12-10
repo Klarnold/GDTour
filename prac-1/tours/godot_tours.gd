@@ -57,13 +57,13 @@ func _define() -> void:
 		#9,
 		#"res://tours/prac1/tours/tour_p1_activation_zones.gd",
 	#)
-	#register_tour(
-		#"p1_global_ui",
-		#"p1.6",
-		#tr("Глобальный UI"),
-		#5,
-		#"res://tours/prac1/tours/tour_p1_global_ui_controller.gd",
-	#)
+	register_tour(
+		"p1_global_ui",
+		"p1.6",
+		tr("Глобальный UI"),
+		5,
+		"res://tours/prac1/tours/tour_p1_global_ui_controller.gd",
+	)
 	#register_tour(
 		#"p1_global_node",
 		#"p1.7",
