@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dtiq705c8n003"]
+
+[ext_resource type="Texture2D" uid="uid://b3wnsus17aydr" path="res://level/vfx/circle_white_32x32.png" id="1_ulkc6"]
+[ext_resource type="Texture2D" uid="uid://dmeyt05k2vbpk" path="res://icon.svg" id="2_e0alr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_jr7j1"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p3ta0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_p3ta0"]
+radius = 10.0
+height = 20.0
+
+[node name="Node2D" type="Node2D" unique_id=745595476]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=362801572]
+position = Vector2(0.325, 0)
+
+[node name="MeshInstance_sub" type="MeshInstance2D" parent="RigidBody2D" unique_id=1166747200]
+mesh = SubResource("SphereMesh_jr7j1")
+texture = ExtResource("1_ulkc6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=378674747]
+shape = SubResource("CircleShape2D_p3ta0")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="RigidBody2D" unique_id=944320383]
+remote_path = NodePath("../../MeshInstance_main")
+
+[node name="MeshInstance_main" type="MeshInstance2D" parent="." unique_id=1613774002]
+position = Vector2(0.325, 0)
+mesh = SubResource("SphereMesh_p3ta0")
+texture = ExtResource("2_e0alr")

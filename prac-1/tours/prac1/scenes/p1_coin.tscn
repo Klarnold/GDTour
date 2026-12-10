@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://nwwywli4wfmn"]
+
+[ext_resource type="Script" uid="uid://s06beeqak0g0" path="res://experiments/studies/prac1/src/p1_coin.gd" id="1_w3bwf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_w3bwf"]
+radius = 15.0
+height = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p3ta0"]
+radius = 15.0
+
+[node name="p1_coin" type="RigidBody2D" unique_id=1888408527]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_w3bwf")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=5056563]
+mesh = SubResource("SphereMesh_w3bwf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1327566644]
+shape = SubResource("CircleShape2D_p3ta0")

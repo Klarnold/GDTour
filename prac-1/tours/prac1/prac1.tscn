@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bmeawl3x44mpw"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyt05k2vbpk" path="res://icon.svg" id="1_ahhhw"]
+[ext_resource type="PackedScene" uid="uid://hn8hfn616xr5" path="res://experiments/studies/prac1/scenes/p1_character_basic.tscn" id="2_pgxtd"]
+[ext_resource type="Shader" uid="uid://bqmd53lyykmtt" path="res://experiments/studies/prac1/src/shaders/finish_sh1.gdshader" id="3_w4cyr"]
+
+[sub_resource type="Curve2D" id="Curve2D_q0i72"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 400, -100, 0, 0, 0, 0, 543, 207, 0, 0, 0, 0, 141, 395, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Animation" id="Animation_ahhhw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_pgxtd"]
+resource_name = "platform"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w4cyr"]
+_data = {
+&"RESET": SubResource("Animation_ahhhw"),
+&"platform": SubResource("Animation_pgxtd")
+}
+
+[sub_resource type="QuadMesh" id="QuadMesh_p3ta0"]
+size = Vector2(50, 50)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_p3ta0"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_3hssm"]
+size = Vector2(200, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pgxtd"]
+size = Vector2(200, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w4cyr"]
+shader = ExtResource("3_w4cyr")
+shader_parameter/alpha_map = ExtResource("1_ahhhw")
+shader_parameter/target_color = Color(1, 0, 0, 1)
+shader_parameter/blend_weight = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4l2c5"]
+shader = ExtResource("3_w4cyr")
+shader_parameter/target_color = Color(1, 0, 0, 1)
+shader_parameter/blend_weight = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_me3h4"]
+material = SubResource("ShaderMaterial_4l2c5")
+size = Vector2(100, 100)
+
+[node name="prac1" type="Node2D" unique_id=1200648083]
+
+[node name="Path2D" type="Path2D" parent="." unique_id=44815097]
+curve = SubResource("Curve2D_q0i72")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=601380424]
+rotation = -0.24497867
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D/PathFollow2D" unique_id=73948170]
+remote_path = NodePath("../../StaticBody2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Path2D" unique_id=1070353785]
+root_node = NodePath("../StaticBody2D")
+libraries/ = SubResource("AnimationLibrary_w4cyr")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Path2D" unique_id=1487958334]
+rotation = -0.24497867
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/StaticBody2D" unique_id=384925207]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Path2D/StaticBody2D" unique_id=1295063456]
+mesh = SubResource("QuadMesh_p3ta0")
+texture = ExtResource("1_ahhhw")
+
+[node name="p1_character_basic" parent="." unique_id=1645090653 instance=ExtResource("2_pgxtd")]
+position = Vector2(411, 224)
+
+[node name="objects" type="Node2D" parent="." unique_id=740396242]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="objects" unique_id=1919336538]
+position = Vector2(405, 314)
+physics_material_override = SubResource("PhysicsMaterial_p3ta0")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="objects/StaticBody2D" unique_id=255955393]
+mesh = SubResource("QuadMesh_3hssm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D" unique_id=74707398]
+shape = SubResource("RectangleShape2D_pgxtd")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2022479951]
+material = SubResource("ShaderMaterial_w4cyr")
+rotation = 3.1415927
+mesh = SubResource("QuadMesh_me3h4")
+texture = ExtResource("1_ahhhw")

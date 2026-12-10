@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://hn8hfn616xr5"]
+
+[ext_resource type="Script" uid="uid://dtud2rvjfam5t" path="res://experiments/studies/prac1/src/p1_character_basic.gd" id="1_m6iqi"]
+[ext_resource type="Texture2D" uid="uid://dmeyt05k2vbpk" path="res://icon.svg" id="2_u2b4u"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_m6iqi"]
+radius = 10.0
+height = 30.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3ta0"]
+
+[node name="p1_character_basic" type="CharacterBody2D" unique_id=1645090653]
+velocity = Vector2(0, 70)
+script = ExtResource("1_m6iqi")
+fall_speed_cap = 70.0
+metadata/_custom_type_script = "uid://dtud2rvjfam5t"
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=91947347]
+mesh = SubResource("CapsuleMesh_m6iqi")
+texture = ExtResource("2_u2b4u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1201726378]
+shape = SubResource("CapsuleShape2D_p3ta0")
