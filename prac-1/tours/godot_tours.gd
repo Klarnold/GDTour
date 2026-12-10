@@ -22,13 +22,13 @@ func _define() -> void:
 		15,
 		"res://tours/prac1/tours/tour_p1_code_basics.gd",
 	)
-	#register_tour(
-		#"p1_character",
-		#"p1.1",
-		#tr("Персонаж: CharacterBody2D"),
-		#7,
-		#"res://tours/prac1/tours/tour_p1_character.gd",
-	#)
+	register_tour(
+		"p1_character",
+		"p1.1",
+		tr("Персонаж: CharacterBody2D"),
+		7,
+		"res://tours/prac1/tours/tour_p1_character.gd",
+	)
 	#register_tour(
 		#"p1_pickups",
 		#"p1.2",
